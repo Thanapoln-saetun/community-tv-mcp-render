@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: community-tv-mcp-bridge
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: mcp-proxy --port=$PORT --host=0.0.0.0 -- tradingview-mcp
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: MARKETAUX_API_TOKEN
+        sync: false
